@@ -1,21 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# WatchFlash
 
-# Run and deploy your AI Studio app
+An open-source Android app for creating and uploading custom watch faces to Bluetooth (BLE) smartwatches. Pick any photo, crop and position it for your watch's screen shape, and send it to the watch over BLE.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/caf9ad29-496e-49d6-8429-ef82066768a9
+- **Image picker:** choose any photo from the gallery
+- **Interactive crop:** pinch to zoom, drag and rotate, with a live preview masked to the watch shape
+- **Watch profiles:** choose the watch type and screen shape (round or square) and the output format
+- **BLE upload:** `BleManager` scans for and connects to the watch, then transfers the generated face
+- Reset and regenerate the crop at any time
 
-## Run Locally
+## Tech stack
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+Kotlin, Jetpack Compose, Material 3, ViewModel and StateFlow, and the Android Bluetooth LE APIs.
 
+## Build and run
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
+Requirements: Android Studio (latest stable), JDK 17 and an Android device or emulator.
+
+```bash
+git clone https://github.com/jangidpranshu1989-create/Watchflash.git
+cd Watchflash
+cp .env.example .env          # add GEMINI_API_KEY if you use the AI features
+./gradlew assembleDebug
+adb install app/build/outputs/apk/debug/app-debug.apk
+```
+
+Run the tests with `./gradlew test`. They include Robolectric and screenshot tests.
+
+Grant the Bluetooth and nearby devices permissions when the app asks for them.
